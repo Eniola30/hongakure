@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Hongakure</string>
+    <string name="title_activity_main">Hongakure</string>
+    <string name="package_name">com.hongakure.reader</string>
+    <string name="custom_url_scheme">com.hongakure.reader</string>
+</resources>

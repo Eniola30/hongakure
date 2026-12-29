@@ -1,0 +1,40 @@
+{
+  "name": "pink-pastel-reader",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Hongakure — cozy pastel reader, writer, PDF/EPUB editor, and study desk",
+  "author": "Hongakure",
+  "main": "electron/main.js",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "electron:dev": "electron .",
+    "electron:build": "npm run build && node scripts/write-electron-runtime-config.cjs && electron-builder --win nsis --publish never",
+    "cap:sync": "npm run build && npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/share": "^9.0.3",
+    "@capgo/capacitor-social-login": "^9.0.3",
+    "@capgo/capacitor-updater": "^9.1.9",
+    "electron-updater": "^6.8.11",
+    "jspdf": "^4.2.1",
+    "jszip": "^3.10.2",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^6.5.438",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1",
+    "@vitejs/plugin-react": "^6.3.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.3.8"
+  }
+}

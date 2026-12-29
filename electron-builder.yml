@@ -1,0 +1,37 @@
+appId: com.hongakure.reader
+productName: Hongakure
+copyright: Copyright © Hongakure
+directories:
+  output: dist-electron
+  buildResources: build
+files:
+  - dist/**/*
+  - electron/**/*
+  - package.json
+  - "!electron/*.test.*"
+forceCodeSigning: false
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: build/icon.ico
+  artifactName: Hongakure-Setup-${version}.${ext}
+  verifyUpdateCodeSignature: false
+  signAndEditExecutable: true
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Hongakure
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  installerHeaderIcon: build/icon.ico
+publish:
+  - provider: github
+    owner: Eniola30
+    repo: hongakure
+    private: true
+    releaseType: release

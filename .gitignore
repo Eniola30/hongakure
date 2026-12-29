@@ -1,0 +1,17 @@
+node_modules
+dist
+dist-ssr
+dist-electron
+release
+*.local
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+electron/runtime-config.json
+dist.zip
+update-manifest.json
+App Saves/
+.devin/
+.DS_Store
