@@ -1,7 +1,7 @@
 {
   "name": "pink-pastel-reader",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.1",
   "description": "Hongakure — cozy pastel reader, writer, PDF/EPUB editor, and study desk",
   "author": "Hongakure",
   "main": "electron/main.js",

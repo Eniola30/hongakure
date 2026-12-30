@@ -87,7 +87,18 @@ jobs:
           cat update-manifest.json
 
       - name: Sync Capacitor Android project
-        run: npx cap sync android
+        shell: bash
+        run: |
+          npx cap sync android
+          for req in \
+            android/app/src/main/assets/public/index.html \
+            android/app/src/main/assets/capacitor.config.json \
+            android/app/src/main/assets/capacitor.plugins.json; do
+            if [ ! -s "$req" ]; then
+              echo "::error::Missing required synced Capacitor asset: $req"
+              exit 1
+            fi
+          done
 
       - name: Accept Android SDK licenses
         shell: bash

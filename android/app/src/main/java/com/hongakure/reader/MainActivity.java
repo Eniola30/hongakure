@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import androidx.activity.EdgeToEdge;
+import com.getcapacitor.Bridge;
 import com.getcapacitor.BridgeActivity;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginHandle;
@@ -16,14 +17,23 @@ public class MainActivity extends BridgeActivity implements ModifiedMainActivity
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
+        try {
+            EdgeToEdge.enable(this);
+        } catch (Throwable err) {
+            Log.w("Hongakure", "EdgeToEdge setup skipped", err);
+        }
     }
 
     @Override
     public void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode >= GoogleProvider.REQUEST_AUTHORIZE_GOOGLE_MIN && requestCode < GoogleProvider.REQUEST_AUTHORIZE_GOOGLE_MAX) {
-            PluginHandle pluginHandle = getBridge().getPlugin("SocialLogin");
+            Bridge activeBridge = getBridge();
+            if (activeBridge == null) {
+                Log.i("HongakureGoogleAuth", "Capacitor bridge is null during onActivityResult");
+                return;
+            }
+            PluginHandle pluginHandle = activeBridge.getPlugin("SocialLogin");
             if (pluginHandle == null) {
                 Log.i("HongakureGoogleAuth", "SocialLogin plugin handle is null");
                 return;
